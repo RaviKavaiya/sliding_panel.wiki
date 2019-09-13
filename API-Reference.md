@@ -17,9 +17,9 @@ A `class` that can be used to manage the panel's states by one of these methods:
 
 Method | Use
 ------ | ---
+`close()` | Close the panel. (Animates to closedHeight).
 `collapse()` | Bring panel to the Collapsed state, if this is not a Two-state panel. (Animates to collapsedHeight).
 `expand()` | Bring panel to the Expanded state. (Animates to expandedHeight).
-`close()` | Close the panel. (Animates to closedHeight).
 `setPanelPosition(double value)` | Set panel position WITHOUT animation. `value` must be between 0.0 and 2.0
 `setAnimatedPanelPosition(double value)` | Set panel position WITH animation. `value` must be between 0.0 and 2.0
 `getCurrentPanelPosition()` | Get current position of the panel. Returns between 0.0 to 2.0 and 0.0 to 1.0 for Two-state panel.
@@ -64,5 +64,6 @@ Object | Description
 `PanelDecoration` | The decoration to be applied on the PanelContent.
 `BackdropConfig` | Various configurations related to making panel look and act like a backdrop widget.
 `PanelController` | Control this panel using a controller.
+`PanelAutoSizing` | If provided, the panel's height will be automatically calculated based on the content.
 
 #### Description of all these Objects can be found in [Customizing the panel](https://github.com/RaviKavaiya/sliding_panel/wiki/Customizing-the-panel)
