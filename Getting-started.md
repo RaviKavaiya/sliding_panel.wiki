@@ -41,7 +41,7 @@ This will create something like this:
 
 <br>
 
-<img width="300px" alt="Demo" src="https://github.com/RaviKavaiya/sliding_panel/blob/master/demo/demo.gif"/>
+<img width="300px" alt="Demo" src="https://github.com/RaviKavaiya/flutter_sliding_panel/blob/master/demo/demo.gif"/>
 
 <br><br>
 
@@ -50,3 +50,5 @@ This will create something like this:
 So, this is the bare minimum code to implement `SlidingPanel`.
 
 Visit other pages in order to apply advanced features to the panel.
+
+#### The [example](https://github.com/RaviKavaiya/sliding_panel/tree/master/example) covers almost ALL the concepts of this package, please visit and try it!
