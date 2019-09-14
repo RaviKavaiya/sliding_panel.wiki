@@ -2,7 +2,7 @@
 Add the following dependency to your `pubspec.yaml` file:
 ```yaml
 dependencies:
-  sliding_panel: ^0.1.0
+  sliding_panel: ^0.2.0
 ```
 
 > Below is the *minimum* code to use the `SlidingPanel` in your project.
