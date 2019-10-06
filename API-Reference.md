@@ -8,6 +8,7 @@ Value | Meaning
 `collapsed` | The panel is collapsed, if this is not a Two-state panel.
 `expanded` | The panel is fully expanded.
 `animating` | The panel is currently animating in some position. After this, panel would either be closed, collapsed or expanded.
+`indefinite` | This is the case when panel is being manually swiped (moved) by the user.
 
 <br>
 
@@ -17,15 +18,34 @@ A `class` that can be used to manage the panel's states by one of these methods:
 
 Method | Use
 ------ | ---
+`controlling` | A flag that indicates whether this controller is actively controlling a `SlidingPanel`.
 `close()` | Close the panel. (Animates to closedHeight).
 `collapse()` | Bring panel to the Collapsed state, if this is not a Two-state panel. (Animates to collapsedHeight).
 `expand()` | Bring panel to the Expanded state. (Animates to expandedHeight).
 `setPanelPosition(double value)` | Set panel position WITHOUT animation. `value` must be between 0.0 and 2.0
 `setAnimatedPanelPosition(double value)` | Set panel position WITH animation. `value` must be between 0.0 and 2.0
-`getCurrentPanelPosition()` | Get current position of the panel. Returns between 0.0 to 2.0 and 0.0 to 1.0 for Two-state panel.
-`getCurrentPanelState()` | Returns the current state of the panel.
+`currentPosition` | Get current position of the panel. Returns between `closedHeight` and `expandedHeight`. This is equivalent to previous version's `getCurrentPanelPosition()`
+`percentPosition(min, max)` | Get Panel's current position as percentage between 0.0 and 1.0, given minimum and maximum positions.
+`getPercentToPanelPosition(percent)` | Get Panel's height between `closedHeight` and `expandedHeight`, given specific `percent` between 0.0 and 1.0.
+`currentState` | Returns the current state of the panel. This is equivalent to previous version's `getCurrentPanelState()`
 `sendResult({dynamic result})` | Triggers a `Notification` with given result, without changing panel state. `result` must be non-null.
 `popWithResult({dynamic result})` | Closes this panel and triggers a `Notification` with given result. `result` must be non-null.
+`sizeData` | Get the `PanelSize` parameters of the current panel. The values you get from this object are always up-to-date.
+
+<br>
+
+## PanelSizeData
+
+This class gives you the `PanelSize` parameters of the current panel. This may seem to be unusual, since these parameters are to be provided by the user, but these parameters also get changed while applying `PanelAutoSizing`...
+
+You may have some specific task to do, which relies upon the updated `PanelSize` data, due to auto resizing applied, so this class comes handy. The values you get from this object are always up-to-date.
+
+Parameter | Description
+--------- | -----------
+`closedHeight` | Get the latest `closedHeight` of this panel.
+`collapsedHeight` | Get the latest `collapsedHeight` of this panel.
+`expandedHeight` | Get the latest `expandedHeight` of this panel.
+`totalHeight` | Get total height (in pixels), the panel is allowed to take in the screen. It is allocated whenever panel is updated. (i.e., build method called.).
 
 <br>
 
@@ -66,4 +86,4 @@ Object | Description
 `PanelController` | Control this panel using a controller.
 `PanelAutoSizing` | If provided, the panel's height will be automatically calculated based on the content.
 
-#### Description of all these Objects can be found in [Customizing the panel](https://github.com/RaviKavaiya/sliding_panel/wiki/Customizing-the-panel)
+#### Description of all these Objects can be found in [[Customizing the panel]]
