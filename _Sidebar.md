@@ -5,3 +5,5 @@
 [[Customizing the panel]]
 
 [[Sending values back]]
+
+[[Migration guide]]
