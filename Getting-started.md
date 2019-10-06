@@ -2,7 +2,7 @@
 Add the following dependency to your `pubspec.yaml` file:
 ```yaml
 dependencies:
-  sliding_panel: ^0.2.0
+  sliding_panel: ^0.5.0
 ```
 
 > Below is the *minimum* code to use the `SlidingPanel` in your project.
@@ -13,27 +13,53 @@ dependencies:
 import 'package:sliding_panel/sliding_panel.dart';
 ```
 
+* Then, create a `PanelController`, to manage the panel.
+
+```dart
+PanelController pc;
+```
+
+* Initialize the controller in `initState()`.
+
+```dart
+pc = PanelController();
+```
+
 * Then, in `body` of your `Scaffold`, ...
 
 ```dart
 SlidingPanel(
+    panelController: pc,
     content: PanelContent(
-        panelContent: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-            children: <Widget>[
-            Text('This is a SlidingPanel'),
-            ]),
+        headerWidget: PanelHeaderWidget(
+            headerContent: Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: Text(
+                    'This is a SlidingPanel',
+                    style: Theme.of(context).textTheme.title,
+                ),
+            ),
         ),
+        panelContent: (context, scrollController) {
+            return ListView(
+                controller: scrollController,
+                children: List.generate(20, (i) {
+                    return ListTile(
+                        title: Text('Item : ${i + 1}'),
+                    );
+                }).toList(),
+            );
+        },
         bodyContent: Center(
-        child: Text('This is a background widget'),
+            child: RaisedButton(
+                onPressed: () {
+                pc.collapse();
+                },
+                child: Text('Open the panel'),
+            ),
         ),
     ),
-    size: PanelSize(
-        closedHeight: 100,
-        collapsedHeight: 200,
-        expandedHeight: 500,
-    ),
+    size: PanelSize(closedHeight: 0.0),
 ),
 ```
 
@@ -41,13 +67,12 @@ This will create something like this:
 
 <br>
 
-<img width="300px" alt="Demo" src="https://github.com/RaviKavaiya/flutter_sliding_panel/blob/master/demo/demo.gif"/>
+<img width="300px" alt="Demo" src="https://github.com/RaviKavaiya/sliding_panel/blob/master/demo/demo.gif"/>
 
 <br><br>
 
-#### NOTE: In above video, please ignore the bad quality.
-
 So, this is the bare minimum code to implement `SlidingPanel`.
+Note that PanelController is not compulsory to open/close the panel. In above example, if you set `closedHeight` to a value > 0.0, the panel will be visible.
 
 Visit other pages in order to apply advanced features to the panel.
 
