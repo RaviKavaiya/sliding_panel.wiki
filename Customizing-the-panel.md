@@ -1,6 +1,6 @@
 ## Change the look and feel of the panel by using parameters
 
-#### To see how these parameters actually work, check out the [example](https://github.com/RaviKavaiya/flutter_sliding_panel/tree/master/example)
+#### To see how these parameters actually work, check out the [example](https://github.com/RaviKavaiya/sliding_panel/tree/master/example)
 
 #### For basic parameters, please see the [[API Reference]]
 
