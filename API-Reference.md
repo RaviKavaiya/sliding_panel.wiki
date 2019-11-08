@@ -31,6 +31,7 @@ Method | Use
 `sendResult({dynamic result})` | Triggers a `Notification` with given result, without changing panel state. `result` must be non-null.
 `popWithResult({dynamic result})` | Closes this panel and triggers a `Notification` with given result. `result` must be non-null.
 `sizeData` | Get the `PanelSize` parameters of the current panel. The values you get from this object are always up-to-date.
+`scrollData` | Contains `ScrollController` used by the panel and also contains some useful properties to use that controller.
 
 <br>
 
@@ -46,6 +47,21 @@ Parameter | Description
 `collapsedHeight` | Get the latest `collapsedHeight` of this panel.
 `expandedHeight` | Get the latest `expandedHeight` of this panel.
 `totalHeight` | Get total height (in pixels), the panel is allowed to take in the screen. It is allocated whenever panel is updated. (i.e., build method called.).
+
+<br>
+
+## PanelScrollData
+
+Contains `ScrollController` used by the panel and also contains some useful properties to use that controller.
+
+NOTE: A beta feature. Although simple, this is tested roughly. Some features may not work in all cases. Feedback needed.
+
+Parameter | Description
+--------- | -----------
+`scrollController` | Get the `ScrollController` used by the `SlidingPanel`. This is exactly the same controller used in the `PanelContent` (You also get its reference when you build the panel).
+`atStart` | Whether the scrollable content is at its starting position.
+`atEnd` | Whether the scrollable content is at its starting position (i.e., scrolled to end).
+`inBetween` | Whether the scrollable content's position is between starting and ending position.
 
 <br>
 
@@ -81,6 +97,7 @@ Object | Description
 `InitialPanelState` | This decides the initial state of the panel (when created).
 `PanelContent` | The content to be displayed in the panel.
 `PanelSize` | Provide different height of the panel according to panel's current state.
+`PanelMaxWidth` | Specify maximum width of the panel. Used to specify `BoxConstraints` in `Container`.
 `PanelDecoration` | The decoration to be applied on the PanelContent.
 `BackdropConfig` | Various configurations related to making panel look and act like a backdrop widget.
 `PanelController` | Control this panel using a controller.
