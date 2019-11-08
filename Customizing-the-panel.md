@@ -1,6 +1,6 @@
 ## Change the look and feel of the panel by using parameters
 
-#### To see how these parameters actually work, check out the [example](https://github.com/RaviKavaiya/sliding_panel/tree/master/example)
+#### To see how these parameters actually work, check out the [example](https://github.com/RaviKavaiya/flutter_sliding_panel/tree/master/example)
 
 #### For basic parameters, please see the [[API Reference]]
 
@@ -43,6 +43,17 @@ Property | Description
 
 <br>
 
+#### `PanelFooterWidget`
+
+The widget that will be shown below the panel, regardless of [PanelState] (A persistent widget).
+
+Property | Description
+-------- | -----------
+`Widget footerContent` | The content to be shown.
+`PanelDecoration decoration` | The decoration to be applied on the `footerContent`.
+
+<br>
+
 #### `PanelContent`
 
 The content to be displayed in the panel.
@@ -50,9 +61,23 @@ The content to be displayed in the panel.
 Property | Description
 -------- | -----------
 `PanelHeaderWidget headerWidget` | The widget that will be shown above the panel, regardless of `PanelState` (A persistent widget). This can be used to drag the panel. (Ofcourse, other parts of the panel will also do). Generally, a 'pill' or a 'tablet' kind of header can be shown here, that hints user to scroll. If the height of this widget is not calculatable, it will NOT be shown.
+`PanelFooterWidget footerWidget` | The widget that will be shown below the panel, regardless of `PanelState` (A persistent widget). This can be used to show a `ButtonBar` like widget. If the height of this widget is not calculatable, it will NOT be shown.
 `PanelBodyBuilder panelContent` | The widget that is shown as the panel content. Return a valid `Widget` to be shown. Given `ScrollController` should be attached to your `Scrollable` widgets, in order to handle drag of the panel and scroll of your widget properly.
 `Widget bodyContent` | The widget that will be shown underneath the panel. Fitted to screen. This is not mandatory to provide. e.g., if you are `nesting` the SlidingPanel.
 `PanelCollapsedWidget collapsedWidget` | The widget that is displayed over `panelContent` when collapsed. Crossfades when sliding.
+
+<br>
+
+#### `PanelMaxWidth`
+
+Specify maximum width of the panel. Used to specify `BoxConstraints` in `Container`. Default : `double.infinity`, which means as wide as allowed by screen.
+
+Give values between 0.0 and 1.0, considered as percentage.
+
+Property | Description
+-------- | -----------
+`double portrait` | Maximum width occupied by the panel when device is in `Orientation.portrait` mode.
+`double landscape` | Maximum width occupied by the panel when device is in `Orientation.landscape` mode.
 
 <br>
 
