@@ -2,10 +2,10 @@
 Add the following dependency to your `pubspec.yaml` file:
 ```yaml
 dependencies:
-  sliding_panel: ^0.7.0
+  sliding_panel: ^1.0.1
 ```
 
-> Below is the *minimum* code to use the `SlidingPanel` in your project.
+> Below is a *sample* code to use the `SlidingPanel` in your project.
 
 * First, import the package.
 
@@ -29,37 +29,38 @@ pc = PanelController();
 
 ```dart
 SlidingPanel(
-    panelController: pc,
-    content: PanelContent(
-        headerWidget: PanelHeaderWidget(
-            headerContent: Padding(
-                padding: const EdgeInsets.all(16.0),
-                child: Text(
-                    'This is a SlidingPanel',
-                    style: Theme.of(context).textTheme.title,
-                ),
-            ),
+  panelController: pc,
+  content: PanelContent(
+    headerWidget: PanelHeaderWidget(
+      headerContent: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Text(
+        'This is a SlidingPanel',
+        style: Theme.of(context).textTheme.title,
         ),
-        panelContent: (context, scrollController) {
-            return ListView(
-                controller: scrollController,
-                children: List.generate(20, (i) {
-                    return ListTile(
-                        title: Text('Item : ${i + 1}'),
-                    );
-                }).toList(),
-            );
-        },
-        bodyContent: Center(
-            child: RaisedButton(
-                onPressed: () {
-                pc.collapse();
-                },
-                child: Text('Open the panel'),
-            ),
-        ),
+      ),
+      options: PanelHeaderOptions(centerTitle: true),
     ),
-    size: PanelSize(closedHeight: 0.0),
+	
+    // The only REQUIRED parameter
+    panelContent: List.generate(20, (i) {
+      return ListTile(
+        title: Text('Item : ${i + 1}'),
+      );
+    }).toList(),
+
+    bodyContent: Center(
+      child: RaisedButton(
+        onPressed: () {
+        pc.collapse();
+        },
+        child: Text('Open the panel'),
+      ),
+    ),
+  ),
+  size: PanelSize(closedHeight: 0.0),
+  // apply snapping effect
+  snapping: PanelSnapping.enabled,
 ),
 ```
 
@@ -70,9 +71,6 @@ This will create something like this:
 <img width="300px" alt="Demo" src="https://github.com/RaviKavaiya/sliding_panel/blob/master/demo/demo.gif"/>
 
 <br><br>
-
-So, this is the bare minimum code to implement `SlidingPanel`.
-Note that PanelController is not compulsory to open/close the panel. In above example, if you set `closedHeight` to a value > 0.0, the panel will be visible.
 
 Visit other pages in order to apply advanced features to the panel.
 
