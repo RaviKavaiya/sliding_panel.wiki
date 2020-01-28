@@ -1,9 +1,5 @@
 [[Getting started]]
 
-[[API Reference]]
-
-[[Customizing the panel]]
-
-[[Sending values back]]
+[[Getting values back from the Panel]]
 
 [[Migration guide]]
