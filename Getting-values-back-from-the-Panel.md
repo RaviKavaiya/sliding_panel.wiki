@@ -1,4 +1,4 @@
-## SlidingPanelResult
+### SlidingPanelResult
 
 `SlidingPanelResult` is a class, that extends `Notification`.
 
@@ -21,3 +21,17 @@ NotificationListener<SlidingPanelResult>(
 ```
 
 As the `result` is `dynamic` (available in `sendValue` and `popWithResult`) you can pass *`any`* valid dart object. This allows you to send your own Class objects back from the panel, too!
+
+***
+
+### `throwResult()` and `popWithThrowResult()`
+
+You can also pass a callback called `onReceiveResult` to the panel.
+`throwResult()` behaves same as `sendResult()`. But, instead of calling `Notification`, it notifies the thrown value through `onReceiveResult` callback.
+
+***
+
+### `showModalSlidingPanel()`
+
+Now, you can use `SlidingPanel` like `showModalBottomSheet()`. Just call this function, then wait for `Navigator.of(context).pop(<something>);` !!!
+
